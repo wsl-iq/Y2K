@@ -65,11 +65,12 @@ export const MusicPlayerDrawer: React.FC<MusicPlayerDrawerProps> = ({
 
   const handleTryFolderTrack = async () => {
     setFolderError(false);
+    const trackUrl = `${import.meta.env.BASE_URL}audio/track.mp3`;
     try {
-      const res = await fetch('/audio/track.mp3', { method: 'HEAD' });
+      const res = await fetch(trackUrl, { method: 'HEAD' });
       const contentType = res.headers.get('content-type') || '';
       if (res.ok && contentType.startsWith('audio')) {
-        setLocalUrl('/audio/track.mp3');
+        setLocalUrl(trackUrl);
         setLocalName('track.mp3');
       } else {
         setFolderError(true);
