@@ -5,12 +5,14 @@ import {
   SamplePhoto,
 } from './types';
 
+import uWerentHereImg from "../assets/images/U_Weren't_Here_I_Really_Miss_You.jpeg";
 import heroNightCityImg from '../assets/images/hero_night_city_1798529296011.jpg';
 import aestheticDriveImg from '../assets/images/aesthetic_drive_1798529295904.jpg';
 import aestheticClubImg from '../assets/images/aesthetic_club_1798529297286.jpg';
 import aestheticAnimeImg from '../assets/images/aesthetic_anime_night_1798529296346.jpg';
 import aestheticVendingImg from '../assets/images/aesthetic_vending_1798529297127.jpg';
 import editorSampleImg from '../assets/images/editor_sample_night_1798529297925.jpg';
+
 
 export const ASSET_IMAGES = {
   heroNightCity: heroNightCityImg,
@@ -19,14 +21,15 @@ export const ASSET_IMAGES = {
   aestheticAnime: aestheticAnimeImg,
   aestheticVending: aestheticVendingImg,
   editorSample: editorSampleImg,
+  uWerentHere: uWerentHereImg,
 } as const;
 
 export const SAMPLE_PHOTOS: SamplePhoto[] = [
   {
-    id: 'riverside',
-    title: 'Blue Hour Bridge',
-    url: ASSET_IMAGES.editorSample,
-    caption: 'Balanced twilight portrait with water reflections',
+    id: 'u-werent-here',
+    title: "U Weren't Here",
+    url: ASSET_IMAGES.uWerentHere,
+    caption: 'Signature midnight haze',
   },
   {
     id: 'street',

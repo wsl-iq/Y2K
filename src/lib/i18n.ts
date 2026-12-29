@@ -1,3 +1,5 @@
+// Y2K
+
 export type Language = 'en' | 'ar';
 
 export type PolicyId =
@@ -8,8 +10,7 @@ export type PolicyId =
   | 'conduct';
 
 export const SITE_FULL_NAME = "U Weren't Here I Really Miss You";
-export const SOUNDCLOUD_URL =
-  'https://soundcloud.com/clairecode/cult-member-u-werent-here-i';
+export const SOUNDCLOUD_URL = 'https://soundcloud.com/clairecode/cult-member-u-werent-here-i';
 export const SOUNDCLOUD_EMBED_URL = `https://w.soundcloud.com/player/?url=${encodeURIComponent(
   SOUNDCLOUD_URL
 )}&color=%236cc9d2&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false`;
@@ -507,7 +508,7 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
       policiesTitle: 'Policies',
       socialTitle: 'Developer',
       backToTop: 'Back to top',
-      copyright: `© ${new Date().getFullYear()} ${SITE_FULL_NAME}. All rights reserved.`,
+      copyright: `© ${new Date().getFullYear()} Y2K. All rights reserved.`,
       developedBy: 'Built by Mohammed Al-Baqer',
       links: {
         aesthetic: 'The Aesthetic',
@@ -568,7 +569,7 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
       },
       license: {
         title: 'License',
-        updated: 'MIT License · © 2026 wsl-iq',
+        updated: 'MIT License · © 2026 Y2K',
         sections: [
           {
             heading: 'Software Source License',
@@ -875,7 +876,7 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
       policiesTitle: 'السياسات',
       socialTitle: 'المطور',
       backToTop: 'العودة للأعلى',
-      copyright: `© ${new Date().getFullYear()} ${SITE_FULL_NAME}. جميع الحقوق محفوظة.`,
+      copyright: `© ${new Date().getFullYear()} Y2K. جميع الحقوق محفوظة.`,
       developedBy: 'تطوير محمد الباقر',
       links: {
         aesthetic: 'الأسلوب البصري',
@@ -936,7 +937,7 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
       },
       license: {
         title: 'الترخيص',
-        updated: 'رخصة MIT · © 2026 wsl-iq',
+        updated: 'رخصة MIT · © 2026 Y2K',
         sections: [
           {
             heading: 'ترخيص الشفرة المصدرية',
