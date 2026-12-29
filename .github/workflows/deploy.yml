@@ -32,14 +32,19 @@ jobs:
 
       - name: Install dependencies
         run: |
-          if [ -f package-lock.json ]; then
-            npm ci
-          else
-            npm install
-          fi
+          npm install --no-audit --no-fund --legacy-peer-deps
+          npm install -D esbuild@^0.28.0 --no-audit --no-fund --legacy-peer-deps
 
       - name: Build site
-        run: npx vite build --base="${{ steps.pages.outputs.base_path }}/"
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: |
+          BASE="${BASE_PATH:-}"
+          if [ -n "$BASE" ] && [ "$BASE" != "/" ]; then
+            npx vite build --base="${BASE}/"
+          else
+            npx vite build --base="/"
+          fi
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
