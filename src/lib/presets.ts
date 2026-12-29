@@ -5,13 +5,20 @@ import {
   SamplePhoto,
 } from './types';
 
+import heroNightCityImg from '../assets/images/hero_night_city_1798529296011.jpg';
+import aestheticDriveImg from '../assets/images/aesthetic_drive_1798529295904.jpg';
+import aestheticClubImg from '../assets/images/aesthetic_club_1798529297286.jpg';
+import aestheticAnimeImg from '../assets/images/aesthetic_anime_night_1798529296346.jpg';
+import aestheticVendingImg from '../assets/images/aesthetic_vending_1798529297127.jpg';
+import editorSampleImg from '../assets/images/editor_sample_night_1798529297925.jpg';
+
 export const ASSET_IMAGES = {
-  heroNightCity: '/src/assets/images/hero_night_city_1798529296011.jpg',
-  aestheticDrive: '/src/assets/images/aesthetic_drive_1798529295904.jpg',
-  aestheticClub: '/src/assets/images/aesthetic_club_1798529297286.jpg',
-  aestheticAnime: '/src/assets/images/aesthetic_anime_night_1798529296346.jpg',
-  aestheticVending: '/src/assets/images/aesthetic_vending_1798529297127.jpg',
-  editorSample: '/src/assets/images/editor_sample_night_1798529297925.jpg',
+  heroNightCity: heroNightCityImg,
+  aestheticDrive: aestheticDriveImg,
+  aestheticClub: aestheticClubImg,
+  aestheticAnime: aestheticAnimeImg,
+  aestheticVending: aestheticVendingImg,
+  editorSample: editorSampleImg,
 } as const;
 
 export const SAMPLE_PHOTOS: SamplePhoto[] = [
