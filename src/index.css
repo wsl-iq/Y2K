@@ -1,0 +1,221 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-arabic: "Cairo", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-midnight: #06070d;
+  --color-abyss: #0b0d17;
+  --color-surface: #111423;
+  --color-elevated: #171b2e;
+  --color-hairline: rgba(208, 214, 236, 0.1);
+  --color-hairline-strong: rgba(208, 214, 236, 0.18);
+  --color-silver: #e6e9f2;
+  --color-muted: #98a0b8;
+  --color-dim: #666f8a;
+  --color-cyan-mist: #6cc9d2;
+  --color-violet-fade: #9b89e6;
+  --color-magenta-soft: #c97fb5;
+  --color-mint-pale: #8ee0b5;
+}
+
+@layer base {
+  html {
+    background-color: #06070d;
+    color: #e6e9f2;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html[lang="ar"],
+  html[lang="ar"] body,
+  html[lang="ar"] button,
+  html[lang="ar"] input,
+  html[lang="ar"] select,
+  html[lang="ar"] textarea,
+  html[lang="ar"] .font-display,
+  html[lang="ar"] .font-sans {
+    font-family: "Cairo", "Plus Jakarta Sans", system-ui, sans-serif;
+    letter-spacing: 0 !important;
+  }
+
+  body {
+    background-color: #06070d;
+    color: #e6e9f2;
+    overflow-x: hidden;
+    letter-spacing: 0.008em;
+  }
+
+  ::selection {
+    background: rgba(108, 201, 210, 0.25);
+    color: #f4f6fb;
+  }
+}
+
+html[lang="ar"],
+html[lang="ar"] * {
+  font-style: normal !important;
+}
+
+/* Analog CRT scanline overlay (compositor-friendly subtle texture) */
+.crt-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0px,
+    rgba(255, 255, 255, 0) 2px,
+    rgba(0, 0, 0, 0.22) 3px,
+    rgba(0, 0, 0, 0.22) 4px
+  );
+  background-size: 100% 4px;
+}
+
+/* Subtle organic film grain overlay using SVG noise data URI */
+.film-grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+@keyframes grainShift {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-2%, 1%); }
+  50% { transform: translate(1%, -2%); }
+  75% { transform: translate(-1%, -1%); }
+}
+
+.animate-grain {
+  animation: grainShift 0.7s steps(2) infinite;
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0px); opacity: 0.65; }
+  50% { transform: translateY(7px); opacity: 1; }
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 2.8s ease-in-out infinite;
+}
+
+/* Precision range input styling */
+input[type="range"].studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 20px;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].studio-slider:focus-visible {
+  outline: 1px solid rgba(108, 201, 210, 0.65);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+input[type="range"].studio-slider::-webkit-slider-runnable-track {
+  height: 2px;
+  border-radius: 999px;
+  background: transparent;
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  margin-top: -5.5px;
+  border-radius: 999px;
+  background: #e6e9f2;
+  border: 2px solid #0b0d17;
+  box-shadow: 0 0 0 1px rgba(108, 201, 210, 0.45), 0 2px 6px rgba(0, 0, 0, 0.55);
+  transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+input[type="range"].studio-slider:hover::-webkit-slider-thumb,
+input[type="range"].studio-slider:active::-webkit-slider-thumb {
+  transform: scale(1.18);
+  background: #8ee6ee;
+  box-shadow: 0 0 0 1px rgba(108, 201, 210, 0.8), 0 0 12px rgba(108, 201, 210, 0.35);
+}
+
+input[type="range"].studio-slider::-moz-range-track {
+  height: 2px;
+  border-radius: 999px;
+  background: transparent;
+}
+
+input[type="range"].studio-slider::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 999px;
+  background: #e6e9f2;
+  border: 2px solid #0b0d17;
+  box-shadow: 0 0 0 1px rgba(108, 201, 210, 0.45), 0 2px 6px rgba(0, 0, 0, 0.55);
+  transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.16s ease;
+}
+
+input[type="range"].studio-slider:hover::-moz-range-thumb,
+input[type="range"].studio-slider:active::-moz-range-thumb {
+  transform: scale(1.18);
+  background: #8ee6ee;
+}
+
+/* Color picker clean styling */
+input[type="color"].studio-color {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid rgba(208, 214, 236, 0.22);
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+input[type="color"].studio-color::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+input[type="color"].studio-color::-webkit-color-swatch {
+  border: none;
+  border-radius: 7px;
+}
+
+/* Subtle custom scrollbars for editor inspector */
+.studio-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.studio-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.studio-scroll::-webkit-scrollbar-thumb {
+  background: rgba(208, 214, 236, 0.14);
+  border-radius: 999px;
+}
+
+.studio-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(208, 214, 236, 0.28);
+}
+
+/* Reduced motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-grain,
+  .animate-gentle-float {
+    animation: none !important;
+  }
+}
+
+.headline-balance {
+  text-wrap: balance;
+}
